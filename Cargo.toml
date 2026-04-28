@@ -1,0 +1,207 @@
+[package]
+name = "blockchain-rs"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "A generic, configurable blockchain framework. Plug in your own signature scheme and proof-of-work algorithm, define protocol parameters, and launch a fully operational node."
+repository = "https://github.com/your-org/blockchain-rs"
+keywords = ["blockchain", "cryptocurrency", "p2p", "consensus", "framework"]
+categories = ["cryptography::cryptocurrencies", "network-programming"]
+
+[dependencies]
+ahash = "0.8"
+anes = "0.2"
+anyhow = "1.0"
+async-compression = { version = "0.4.0", features = ["tokio", "zstd"] }
+async-trait = "0.1.0"
+asynchronous-codec = "0.7.0"
+axum = "0.8.0"
+base64 = "0.22.0"
+bincode = "1.3"
+blake2b_simd = "1.0"
+blake3 = "1.5"
+byteorder = "1.0"
+bytes = "1.0"
+cbor4ii = { version = "0.2.0", default-features = false, features = [
+    "use_alloc",
+    "use_std",
+] }
+cfg-if = "1.0"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+cid = { version = "0.11", default-features = false, features = ["std"] }
+data-encoding = "2"
+data-encoding-macro = "0.1"
+derive_more = { version = "2", features = ["from", "into"] }
+derive-quickcheck-arbitrary = "0.1"
+digest = "0.10"
+displaydoc = "0.2"
+either = "1.0"
+enumflags2 = "0.7"
+equix = "0.2"
+flume = "0.11"
+fs_extra = "1.0"
+futures = "0.3"
+git-version = "0.3"
+group = "0.13"
+hex = "0.4"
+hickory-resolver = { version = "0.25.0-alpha", default-features = false, features = [
+    "system-config",
+    "tokio-runtime",
+] }
+http = "1.0"
+hyper = "1.6"
+indexmap = { version = "2", features = ["serde"] }
+insta = { version = "1.0", features = ["yaml"] }
+ipld-core = { version = "0.4", features = ["serde", "arb"] }
+itertools = "0.14"
+jsonrpsee = { version = "0.24", features = [
+    "server",
+    "ws-client",
+    "http-client",
+] }
+jsonwebtoken = "9.0"
+kubert-prometheus-process = "0.1"
+libc = "0.2"
+libp2p = { version = "0.55", default-features = false, features = [
+    'autonat',
+    'gossipsub',
+    'kad',
+    'identify',
+    'ping',
+    'noise',
+    'yamux',
+    'tcp',
+    'quic',
+    'dns',
+    'request-response',
+    'metrics',
+    'tokio',
+    'macros',
+    'serde',
+    'upnp',
+    'ed25519',
+] }
+libp2p-swarm-test = { version = "0.5", default-features = false, features = [
+    "tokio",
+] }
+lmdb-rkv = { version = "0.14", features = ["default"] }
+lmdb-sys = "0.8"
+log = "0.4"
+lru = "0.13"
+libsecp256k1 = "0.7"
+multiaddr = "0.18"
+multihash-codetable = { version = "0.1", features = [
+    "blake2b",
+    "blake3",
+    "sha2",
+] }
+multihash-derive = "0.9"
+nom = "7.0"
+nonzero_ext = "0.3"
+num = "0.4"
+num-bigint = "0.4"
+num_cpus = "1.0"
+num-rational = "0.4"
+num-traits = "0.2"
+once_cell = "1"
+openrpc-types = "0.4"
+parking_lot = { version = "0.12", features = ["deadlock_detection"] }
+pin-project-lite = "0.2"
+prometheus-client = "0.22"
+quick-protobuf = "0.8"
+quick-protobuf-codec = "0.3"
+quickcheck = "1.0"
+quickcheck_macros = "1.0"
+rand = "0.8"
+rand_distr = "0.4"
+rayon = "1.10.0"
+regex = "1.0"
+reqwest = { version = "0.11", features = ["json"] }
+webbrowser = "1.0"
+schemars = { version = "0.8", features = ["chrono", "uuid1"] }
+scopeguard = "1.0"
+semver = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_cbor = "0.11"
+serde_json = "1.0"
+serde_tuple = "1"
+serde_with = { version = "3", features = ["chrono_0_4"] }
+sha2 = { version = "0.10", default-features = false }
+smallvec = "1.0"
+static_assertions = "1.0"
+strum = { version = "0.27", features = ["derive"] }
+sysinfo = "0.30"
+tempfile = "3.0"
+thiserror = "2.0"
+tokio = { version = "1.0", features = ['full'] }
+tokio-stream = { version = "0.1.0", features = ["fs", "io-util"] }
+tokio-util = { version = "0.7.0", features = ["compat", "io-util"] }
+tower = { version = "0.4.0", features = ["limit"] }
+tower-http = { version = "0.6.0", features = [
+    "compression-full",
+    "sensitive-headers",
+    "cors",
+] }
+tracing = "0.1.0"
+tracing-subscriber = { version = "0.3.0", features = ["env-filter"] }
+tracing-appender = "0.2.0"
+unsigned-varint = { version = "0.8", features = ["codec"] }
+url = { version = "2.0", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+yamux = "=0.13.5"
+zstd = "0.13.0"
+
+[lib]
+name = "blockchain_rs"
+crate-type = ["rlib"]
+
+[[test]]
+name = "integration_tests"
+path = "tests/mod.rs"
+required-features = ["test-utils"]
+
+[[test]]
+name = "devnet_sync_integration_refactored"
+path = "tests/devnet_sync_integration_refactored.rs"
+required-features = ["test-utils"]
+
+[[test]]
+name = "transaction_propagation_integration_refactored"
+path = "tests/transaction_propagation_integration_refactored.rs"
+required-features = ["test-utils"]
+
+[[test]]
+name = "simple_rpc_test"
+path = "tests/simple_rpc_test.rs"
+required-features = ["test-utils"]
+
+[features]
+default = []
+test-utils = []
+integration-tests = []
+
+[target.'cfg(unix)'.dependencies]
+termios = "0.3"
+
+[profile.test]
+opt-level = 3
+debug = true
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+
+[profile.dev]
+incremental = true
+opt-level = 0
+codegen-units = 256
+
+[profile.dev.package."*"]
+opt-level = 0
+
+[profile.dev.package.blake3]
+opt-level = 2
+
+[profile.dev.package.sha2]
+opt-level = 2
