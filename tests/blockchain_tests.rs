@@ -475,7 +475,7 @@ mod tests {
         // Add the transaction to a new block
         let block2 = create_block(
             &blockchain,
-            &[tx.clone()],
+            std::slice::from_ref(&tx),
             &miner_keypair.0,
             chrono::Utc::now().timestamp_millis() as u64,
         );
@@ -623,7 +623,7 @@ mod tests {
         // Add the transaction to a new block
         let new_block = create_block(
             &blockchain,
-            &[tx.clone()],
+            std::slice::from_ref(&tx),
             &miner_keypair.0,
             chrono::Utc::now().timestamp_millis() as u64,
         );
@@ -754,7 +754,7 @@ mod tests {
 
         let block1 = create_block(
             &blockchain,
-            &[tx1.clone()],
+            std::slice::from_ref(&tx1),
             &miner_keypair.0,
             chrono::Utc::now().timestamp_millis() as u64,
         );
@@ -1233,7 +1233,7 @@ mod tests {
         // Add to block 2
         let block2 = create_block(
             &blockchain,
-            &[tx_to_multisig.clone()],
+            std::slice::from_ref(&tx_to_multisig),
             &miner_keypair.0,
             chrono::Utc::now().timestamp_millis() as u64,
         );
@@ -1277,7 +1277,7 @@ mod tests {
         // Add to block 3
         let block3 = create_block(
             &blockchain,
-            &[tx_from_multisig.clone()],
+            std::slice::from_ref(&tx_from_multisig),
             &miner_keypair.0,
             chrono::Utc::now().timestamp_millis() as u64,
         );
@@ -1321,7 +1321,7 @@ mod tests {
         // Add to block 4
         let block4 = create_block(
             &blockchain,
-            &[tx_from_multisig_change.clone()],
+            std::slice::from_ref(&tx_from_multisig_change),
             &miner_keypair.0,
             chrono::Utc::now().timestamp_millis() as u64,
         );

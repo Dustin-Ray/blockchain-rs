@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 //! Common test assertions for integration tests
 
 use anyhow::Result;

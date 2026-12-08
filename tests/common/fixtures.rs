@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 //! Test fixtures and data for integration tests
 
 use std::collections::HashMap;

@@ -413,13 +413,10 @@ fn test_script_size_limits() {
     println!("Current max_opcode_count: {} opcodes", max_opcode_count);
 
     let result = check_script_limits(&script, max_script_size, max_opcode_count);
-    if result.is_ok() {
-        println!("10-of-20 script fits within {} byte limit!", script_size);
+    if let Err(e) = &result {
+        println!("10-of-20 script still exceeds limit: {:?}", e);
     } else {
-        println!(
-            "10-of-20 script still exceeds limit: {:?}",
-            result.unwrap_err()
-        );
+        println!("10-of-20 script fits within {} byte limit!", script_size);
     }
 
     // For now, let's just verify the size is reasonable (under 1000 bytes)

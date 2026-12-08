@@ -1246,7 +1246,7 @@ impl<S: Signature + Sync + Send, P: ProofOfWork> Blockchain<S, P> {
                         index: index as u32,
                     };
                     // Try to remove the output
-                    match self.utxo_set.remove_outputs(&[utxo_key.clone()]) {
+                    match self.utxo_set.remove_outputs(std::slice::from_ref(&utxo_key)) {
                         Ok(_) => {}
                         Err(_e) => {
                             // Output doesn't exist - it was already spent

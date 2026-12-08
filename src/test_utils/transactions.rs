@@ -2,10 +2,7 @@
 //!
 //! Uses [`TestSignature`] for key generation and signing.
 
-use crate::core::{
-    transactions::transaction::{Input, Output, QDWScript, Transaction},
-    vm::scripts::hash160,
-};
+use crate::core::transactions::transaction::{Input, Output, QDWScript, Transaction};
 use crate::signatures::{Signature, TestSignature};
 use anyhow::Result;
 use serde_json::{json, Value};

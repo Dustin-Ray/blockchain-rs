@@ -401,7 +401,7 @@ fn test_real_fork_reconciliation() {
     );
 
     // Create blockchain instance with the genesis block
-    let genesis = lighter_blocks[0].clone();
+    let _genesis = lighter_blocks[0].clone();
     let test_config = Arc::new(test_chain_config());
     let mut test_blockchain = Blockchain::<TestSignature, TestProofOfWork>::new_with_config(
         test_config,

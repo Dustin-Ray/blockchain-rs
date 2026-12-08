@@ -188,7 +188,7 @@ fn generate_mature_blocks_for_integration(
         let block = Block {
             header: BlockHeader {
                 previous_hash: blockchain.tip_hash.clone(),
-                merkle_root: ParMerkleTree::calculate_merkle_root(&[coinbase_tx.clone()]),
+                merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&coinbase_tx)),
                 timestamp,
                 nonce: 0,
                 height: block_height as u64,

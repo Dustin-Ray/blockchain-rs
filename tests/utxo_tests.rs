@@ -100,7 +100,7 @@ mod tests {
         assert!(retrieved_output.is_some(), "UTXO should exist");
 
         // Remove the UTXO
-        utxo_set.remove_inputs(&[utxo_key.clone()]).unwrap();
+        utxo_set.remove_inputs(std::slice::from_ref(&utxo_key)).unwrap();
 
         // Verify it no longer exists
         let retrieved_output = utxo_set.get_output(&utxo_key).unwrap();
@@ -199,7 +199,7 @@ mod tests {
         let utxo_key = UTXOKey { txid, index: 0 };
 
         // Attempt to remove a nonexistent UTXO
-        let result = utxo_set.remove_inputs(&[utxo_key.clone()]);
+        let result = utxo_set.remove_inputs(std::slice::from_ref(&utxo_key));
 
         // Verify it fails gracefully
         assert!(result.is_err(), "Removing nonexistent UTXO should fail");
@@ -229,7 +229,7 @@ mod tests {
 
         // Remove the UTXO
         let utxo_key = UTXOKey { txid, index: 0 };
-        utxo_set.remove_inputs(&[utxo_key.clone()]).unwrap();
+        utxo_set.remove_inputs(std::slice::from_ref(&utxo_key)).unwrap();
 
         // Verify the UTXO was removed
         let retrieved_output = utxo_set.get_output(&utxo_key).unwrap();
@@ -465,7 +465,7 @@ mod tests {
 
         // Remove the UTXO with the large index
         utxo_set
-            .remove_inputs(&[utxo_key.clone()])
+            .remove_inputs(std::slice::from_ref(&utxo_key))
             .expect("Failed to remove UTXO with large index");
 
         // Verify the UTXO no longer exists

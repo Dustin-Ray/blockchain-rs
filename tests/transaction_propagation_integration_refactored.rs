@@ -246,7 +246,7 @@ async fn test_transaction_propagation_integration_refactored() -> Result<()> {
         }
 
         // Show progress every 5 seconds
-        if start_time.elapsed().as_secs() % 5 == 0 {
+        if start_time.elapsed().as_secs().is_multiple_of(5) {
             println!(
                 "Still waiting... Height: {}, Expected > {}",
                 current_height, start_height

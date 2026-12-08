@@ -32,7 +32,7 @@ fn test_reject_block_with_wrong_difficulty() {
     let genesis_header = BlockHeader {
         version: 1,
         previous_hash: vec![0; 32],
-        merkle_root: ParMerkleTree::calculate_merkle_root(&[genesis_coinbase.clone()]),
+        merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&genesis_coinbase)),
         timestamp: 1000,
         difficulty: genesis_difficulty,
         nonce: 0,
@@ -65,7 +65,7 @@ fn test_reject_block_with_wrong_difficulty() {
     let correct_block_header = BlockHeader {
         version: 1,
         previous_hash: genesis_block.header.hash(),
-        merkle_root: ParMerkleTree::calculate_merkle_root(&[correct_coinbase.clone()]),
+        merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&correct_coinbase)),
         timestamp: 2000,
         difficulty: genesis_difficulty, // Correct: same as parent since not at retarget interval
         nonce: 0,
@@ -104,7 +104,7 @@ fn test_reject_block_with_wrong_difficulty() {
     let wrong_block_header = BlockHeader {
         version: 1,
         previous_hash: tip_block.header.hash(),
-        merkle_root: ParMerkleTree::calculate_merkle_root(&[wrong_coinbase.clone()]),
+        merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&wrong_coinbase)),
         timestamp: 3000,
         difficulty: wrong_difficulty, // WRONG: should be 100, not 1
         nonce: 0,
@@ -170,7 +170,7 @@ fn test_reject_block_with_high_difficulty_when_low_expected() {
     let genesis_header = BlockHeader {
         version: 1,
         previous_hash: vec![0; 32],
-        merkle_root: ParMerkleTree::calculate_merkle_root(&[genesis_coinbase.clone()]),
+        merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&genesis_coinbase)),
         timestamp: 1000,
         difficulty: genesis_difficulty,
         nonce: 0,
@@ -204,7 +204,7 @@ fn test_reject_block_with_high_difficulty_when_low_expected() {
     let wrong_block_header = BlockHeader {
         version: 1,
         previous_hash: genesis_block.header.hash(),
-        merkle_root: ParMerkleTree::calculate_merkle_root(&[wrong_coinbase.clone()]),
+        merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&wrong_coinbase)),
         timestamp: 2000,
         difficulty: high_difficulty, // WRONG: should be 1, not 1000
         nonce: 0,
@@ -262,7 +262,7 @@ fn test_difficulty_adjustment_at_retarget_interval() {
     let genesis_header = BlockHeader {
         version: 1,
         previous_hash: vec![0; 32],
-        merkle_root: ParMerkleTree::calculate_merkle_root(&[genesis_coinbase.clone()]),
+        merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&genesis_coinbase)),
         timestamp: 1000,
         difficulty: genesis_difficulty,
         nonce: 0,
@@ -302,7 +302,7 @@ fn test_difficulty_adjustment_at_retarget_interval() {
         let block_header = BlockHeader {
             version: 1,
             previous_hash: tip_block.header.hash(),
-            merkle_root: ParMerkleTree::calculate_merkle_root(&[coinbase.clone()]),
+            merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&coinbase)),
             timestamp: 1000 + (i * 600), // 600 seconds per block
             difficulty: genesis_difficulty,
             nonce: 0,
@@ -342,7 +342,7 @@ fn test_difficulty_adjustment_at_retarget_interval() {
     let wrong_block_header = BlockHeader {
         version: 1,
         previous_hash: tip_block.header.hash(),
-        merkle_root: ParMerkleTree::calculate_merkle_root(&[coinbase.clone()]),
+        merkle_root: ParMerkleTree::calculate_merkle_root(std::slice::from_ref(&coinbase)),
         timestamp: 1000 + (retarget_interval * 600),
         difficulty: wrong_difficulty, // WRONG
         nonce: 0,
